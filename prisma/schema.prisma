@@ -1,0 +1,125 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               Int       @id @default(autoincrement())
+  uid              String    @unique @default(cuid())
+  name             String    @db.VarChar(255)
+  email            String    @unique
+  password         String
+  avathar          String?   @db.VarChar(255)
+  bio              String?   @db.Text
+  gender           String?   @db.VarChar(255)
+  language_id      String?   @db.VarChar(255)
+  date_of_birth    String?   @db.VarChar(200)
+  created_at       DateTime  @default(now())
+  status           Int?      @default(0)
+  device_id        String?   @db.VarChar(255)
+  device_token     String?   @db.VarChar(255)
+  updated_at       DateTime? @updatedAt
+  gener_id         String?   @db.VarChar(255)
+  s_delete         Int?      @default(0)
+  notify_type      String?   @db.VarChar(255)
+  oauth_provider   String?   @db.VarChar(255)
+  otp              Int?      @default(10)
+  otp_expirity     DateTime?
+  use_name_changed DateTime  @default(now())
+}
+
+model sigup {
+  id         Int      @id @default(autoincrement())
+  email      String   @unique
+  code       Int
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  expires_at DateTime
+}
+
+model actor_data {
+  id          Int         @id @default(autoincrement())
+  actor_name  String      @db.VarChar(50)
+  actor_image String      @db.VarChar(50)
+  created_at  DateTime    @default(now())
+  updated_at  DateTime    @updatedAt
+  cast_data   cast_data[] // One-to-many: one actor can have many casts
+}
+
+model cast_data {
+  id             Int        @id @default(autoincrement())
+  actor_data_id  Int
+  charector_name String
+  actor_data     actor_data @relation(fields: [actor_data_id], references: [id])
+  created_at     DateTime   @default(now())
+  updated_at     DateTime   @updatedAt
+  movies         movie[]    @relation("MovieCast")
+}
+
+model crew_data {
+  id          Int      @id @default(autoincrement())
+  name        String   @db.Text
+  designation String   @db.VarChar(50)
+  image       String   @db.VarChar(50)
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+  movies      movie[]  @relation("MovieCrew")
+}
+
+model gener {
+  id         Int      @id @default(autoincrement())
+  name       String   @db.VarChar(40)
+  status     Int      @default(0) @db.TinyInt()
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  movies     movie[]  @relation("MovieGener")
+}
+
+model language {
+  id         Int      @id @default(autoincrement())
+  name       String   @db.VarChar(50)
+  status     Int      @default(0) @db.TinyInt()
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+  movies     movie[]  @relation("MovieLanguage")
+}
+
+model streaming {
+  id                 Int     @id @default(autoincrement())
+  streaming_platform String  @db.VarChar(50)
+  image              String  @db.VarChar(50)
+  status             Int     @default(0) @db.TinyInt()
+  movies             movie[] @relation("MovieStreaming")
+}
+
+model movie {
+  id              Int         @id @default(autoincrement())
+  title           String      @db.VarChar(100)
+  ratting         Int
+  cast_data_id    cast_data[] @relation("MovieCast")
+  crew_data       crew_data[] @relation("MovieCrew")
+  gener           gener[]     @relation("MovieGener")
+  language        language[]  @relation("MovieLanguage")
+  release_date    String      @db.VarChar(40)
+  description     String      @db.VarChar(500)
+  country         String      @db.VarChar(50)
+  thumbnail_image String      @db.VarChar(40)
+  trailer_path    String      @db.VarChar(40)
+  year            String      @db.VarChar(40)
+  created_at      DateTime    @default(now())
+  updated_at      DateTime    @updatedAt
+  streaming       streaming[] @relation("MovieStreaming")
+  status          Int         @default(0) @db.TinyInt
+  youtube_link    String      @db.VarChar(40)
+}

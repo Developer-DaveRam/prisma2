@@ -1,0 +1,437 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "My API",
+    "description": "Description",
+    "version": "1.0.0"
+  },
+  "host": "localhost:5011",
+  "basePath": "/",
+  "schemes": [
+    "http"
+  ],
+  "paths": {
+    "/api/sendOtp": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "formData",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "type",
+            "in": "formData",
+            "type": "number",
+            "required": true
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/create": {
+      "post": {
+        "tags": [
+          "User"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "formData",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "password",
+            "in": "formData",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "name",
+            "in": "formData",
+            "types": "string",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "otp",
+            "in": "formData",
+            "types": "string",
+            "requried": true,
+            "type": "string"
+          },
+          {
+            "name": "date_of_birth",
+            "in": "formData",
+            "types": "string",
+            "requried": true,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/createActor": {
+      "post": {
+        "tags": [
+          "Movie"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "actor_image",
+            "in": "formData",
+            "type": "file",
+            "required": true
+          },
+          {
+            "name": "actorName",
+            "in": "formData",
+            "type": "string",
+            "required": true
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/castData": {
+      "post": {
+        "tags": [
+          "Movie"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "actor_data_id",
+            "in": "formData",
+            "type": "number"
+          },
+          {
+            "name": "charector_name",
+            "in": "formData",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/crewData": {
+      "post": {
+        "tags": [
+          "Movie"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "formData",
+            "type": "string"
+          },
+          {
+            "name": "designation",
+            "in": "formData",
+            "type": "string"
+          },
+          {
+            "name": "crew",
+            "in": "formData",
+            "type": "file"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/createGener": {
+      "post": {
+        "tags": [
+          "Movie"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "gener",
+            "in": "formData",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/createLanguage": {
+      "post": {
+        "tags": [
+          "Movie"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "name",
+            "in": "formData",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/createStream": {
+      "post": {
+        "tags": [
+          "Movie"
+        ],
+        "description": "",
+        "parameters": [
+          {
+            "name": "streaming_platform",
+            "in": "formData",
+            "type": "string"
+          },
+          {
+            "name": "streaming",
+            "in": "formData",
+            "type": "file"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/createMovie": {
+      "post": {
+        "tags": [
+          "Movie"
+        ],
+        "summary": "Create a new movie entry",
+        "description": "",
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "parameters": [
+          {
+            "name": "title",
+            "in": "formData",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "ratting",
+            "in": "formData",
+            "type": "number",
+            "required": true
+          },
+          {
+            "name": "cast_data_id",
+            "in": "formData",
+            "type": "string",
+            "description": "Comma-separated cast IDs"
+          },
+          {
+            "name": "crew_id",
+            "in": "formData",
+            "type": "string",
+            "description": "Comma-separated crew IDs"
+          },
+          {
+            "name": "gener_id",
+            "in": "formData",
+            "type": "string",
+            "description": "Comma-separated genre IDs"
+          },
+          {
+            "name": "language_id",
+            "in": "formData",
+            "type": "string",
+            "description": "Comma-separated language IDs"
+          },
+          {
+            "name": "release_date",
+            "in": "formData",
+            "type": "string"
+          },
+          {
+            "name": "description",
+            "in": "formData",
+            "type": "string"
+          },
+          {
+            "name": "country",
+            "in": "formData",
+            "type": "string"
+          },
+          {
+            "name": "thumbnail",
+            "in": "formData",
+            "type": "file",
+            "description": "Thumbnail image file"
+          },
+          {
+            "name": "trailer_path",
+            "in": "formData",
+            "type": "string"
+          },
+          {
+            "name": "year",
+            "in": "formData",
+            "type": "string"
+          },
+          {
+            "name": "streaming_id",
+            "in": "formData",
+            "type": "string",
+            "description": "Comma-separated streaming platform IDs",
+            "required": false
+          },
+          {
+            "name": "youtube_link",
+            "in": "formData",
+            "type": "string",
+            "required": false
+          },
+          {
+            "name": "status",
+            "in": "formData",
+            "type": "integer",
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Movie created successfully",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number",
+                  "example": 1
+                },
+                "title": {
+                  "type": "string",
+                  "example": "Sample Movie"
+                },
+                "ratting": {
+                  "type": "number",
+                  "example": 5
+                },
+                "release_date": {
+                  "type": "string",
+                  "example": "2025-01-01"
+                },
+                "description": {
+                  "type": "string",
+                  "example": "A movie about something..."
+                },
+                "country": {
+                  "type": "string",
+                  "example": "USA"
+                },
+                "thumbnail_image": {
+                  "type": "string",
+                  "example": "thumb.jpg"
+                },
+                "trailer_path": {
+                  "type": "string",
+                  "example": "trailer.mp4"
+                },
+                "year": {
+                  "type": "string",
+                  "example": "2025"
+                },
+                "youtube_link": {
+                  "type": "string",
+                  "example": "https://youtube.com/watch?v=example"
+                },
+                "status": {
+                  "type": "number",
+                  "example": 1
+                },
+                "created_at": {
+                  "type": "string",
+                  "example": "2025-08-05T00:00:00Z"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "example": "2025-08-05T00:00:00Z"
+                }
+              },
+              "xml": {
+                "name": "main"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/allmoive": {
+      "get": {
+        "tags": [
+          "Movie"
+        ],
+        "description": "",
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    },
+    "/api/getMoviByid": {
+      "get": {
+        "tags": [
+          "Movie"
+        ],
+        "description": "Get Movie by ID using query param",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "description": "ID of the movie",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "default": {
+            "description": ""
+          }
+        }
+      }
+    }
+  }
+}
