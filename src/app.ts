@@ -7,14 +7,6 @@ import swaggerDocument from "../src/swagger/swagger-output.json";
 
 
 
-
-
-
-
-
-
-
-
 dotenv.config()
 
 const app = express()
